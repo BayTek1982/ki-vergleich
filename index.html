@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bayazit KI-Vergleich</title>
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon.svg">
+<meta name="theme-color" content="#0a0f1a">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: Kompass Dark – Terminal-Look, sachlich wie ein Börsenterminal
+   IDEA: eine Anzeigetafel, auf der KI-Modelle wie Kurse gegeneinander laufen
+   PICTURE: große Rangliste mit Balken + Streudiagramm Intelligenz gegen Kosten
+   COLOUR and TYPE: tiefes Nachtblau, Cyan als Akzent, je Firma eine Farbe; Mono-Überschriften, Inter-Text
+   LAYOUT: Bento-Kacheln oben, darunter Rangliste, Diagramm, Fachbereiche, Erklärung */
+:root{color-scheme:dark;--bg:#0a0f1a;--panel:#111827;--panel2:#162033;--line:#233149;--ink:#e6edf7;--mute:#8b9bb4;--acc:#22d3ee;--good:#34d399;--warn:#fbbf24}
+:root[data-t=hell]{color-scheme:light;--bg:#f4f7fb;--panel:#fff;--panel2:#eef3f9;--line:#d6dfeb;--ink:#0f1a2b;--mute:#5a6a82;--acc:#0891b2}
+:root[data-t=mitternacht]{--bg:#05070f;--panel:#0b1022;--panel2:#10183a;--line:#1c2752;--acc:#818cf8}
+:root[data-t=grau]{--bg:#1b1d21;--panel:#25282d;--panel2:#2e3238;--line:#3b4048;--ink:#e8e8e8;--mute:#a0a4ab;--acc:#7dd3fc}
+:root[data-t=schwarz]{--bg:#000;--panel:#0b0b0b;--panel2:#141414;--line:#262626;--ink:#f5f5f5;--mute:#9a9a9a;--acc:#22d3ee}
+:root[data-t=sepia]{color-scheme:light;--bg:#f3ead8;--panel:#fbf5e8;--panel2:#efe3cb;--line:#dccaa6;--ink:#3b2f1e;--mute:#7a6648;--acc:#b45309}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.mono{font-family:"JetBrains Mono",ui-monospace,monospace}
+h2{font-size:clamp(22px,3vw,30px);line-height:1.1;margin:0 0 6px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(4vw,14px)}
+.band{padding:clamp(22px,3.5vw,44px) 0}
+.sub{color:var(--mute);margin:0 0 18px;max-width:70ch}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:18px}
+button,select,input{font:inherit;color:var(--ink);background:var(--panel2);border:1px solid var(--line);border-radius:12px;min-height:44px;padding:0 14px}
+button:focus-visible,select:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.fig{position:relative;min-height:380px}.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.scroll{overflow-x:auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.hd{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding-block:10px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:700;font-size:17px}
+.logo i{width:34px;height:34px;border-radius:10px;background:linear-gradient(135deg,var(--acc),#6366f1);display:grid;place-items:center;font-style:normal;color:#04111a;font-size:15px}
+.nav{display:flex;gap:6px;flex-wrap:wrap;margin-left:auto}
+.nav a{color:var(--mute);text-decoration:none;padding:8px 10px;border-radius:10px;font-size:14px}
+.nav a:hover{color:var(--ink);background:var(--panel2)}
+</style>
+<header><div class="wrap hd">
+  <div class="logo mono"><i>KI</i>Bayazit KI-Vergleich</div>
+  <nav class="nav">
+    <a href="#rangliste">Rangliste</a><a href="#preis">Preis/Leistung</a><a href="#fach">Fachbereiche</a><a href="#neu">Neu</a><a href="#lexikon">Erklärung</a>
+  </nav>
+  <label class="sr" style="display:flex;align-items:center;gap:6px;font-size:14px;color:var(--mute)">Ansicht
+    <select id="theme" aria-label="Farbschema">
+      <option value="auto">Auto</option><option value="hell">Hell</option><option value="dunkel">Dunkel</option><option value="mitternacht">Mitternacht</option><option value="grau">Grau</option><option value="schwarz">Schwarz</option><option value="sepia">Sepia</option>
+    </select>
+  </label>
+</div></header>
+
+<style>
+.hero h1{font-size:clamp(28px,4.4vw,48px);line-height:1.05;margin:0 0 10px;text-wrap:balance}
+.bento{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:22px}
+.tile{position:relative;overflow:hidden}
+.tile .k{font-size:13px;color:var(--mute)}
+.tile .v{font-family:"JetBrains Mono",monospace;font-size:clamp(26px,3.4vw,40px);font-weight:700;line-height:1.1;margin:6px 0 4px;white-space:nowrap}
+.tile .n{font-weight:600}
+.tile .d{font-size:13px;color:var(--mute)}
+.tile::after{content:"";position:absolute;right:-30px;top:-30px;width:110px;height:110px;border-radius:50%;background:var(--c,var(--acc));opacity:.13}
+.big{grid-column:span 2;grid-row:span 2;display:flex;flex-direction:column;justify-content:space-between}
+.big .v{font-size:clamp(56px,8vw,96px)}
+.meter{height:10px;border-radius:6px;background:var(--panel2);overflow:hidden;margin-top:12px}
+.meter b{display:block;height:100%;background:linear-gradient(90deg,var(--acc),#6366f1)}
+@media(max-width:820px){.bento{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:480px){.bento{grid-template-columns:minmax(0,1fr)}.big{grid-column:auto;grid-row:auto}}
+</style>
+<section class="band hero"><div class="wrap">
+  <h1>Welche KI ist die klügste – und welche lohnt sich?</h1>
+  <p class="sub">Unabhängige Testwerte von 41 aktuellen Sprachmodellen: Intelligenz-Index, Kosten und Zeit pro Aufgabe. Stand 04.12.2026, Daten von Artificial Analysis.</p>
+  <div class="bento" id="bento"></div>
+</div></section>
+
+<style>
+.tools{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.tools input{flex:1 1 220px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.chip{min-height:38px;padding:0 12px;font-size:14px;border-radius:999px;cursor:pointer;display:flex;align-items:center;gap:7px}
+.chip[aria-pressed=true]{border-color:var(--acc);background:color-mix(in srgb,var(--acc) 18%,var(--panel2))}
+.dot{width:10px;height:10px;border-radius:50%;flex:none}
+.row{display:grid;grid-template-columns:34px minmax(0,1.3fr) minmax(0,2fr) 92px 80px;gap:12px;align-items:center;padding:10px 6px;border-bottom:1px solid var(--line);cursor:pointer}
+.row:hover{background:var(--panel2)}
+.row .r{font-family:"JetBrains Mono",monospace;color:var(--mute);text-align:right}
+.row .nm{font-weight:600;line-height:1.25}.row .nm small{display:block;color:var(--mute);font-weight:400;font-size:13px}
+.bar{height:22px;border-radius:7px;background:var(--panel2);position:relative}
+.bar b{position:absolute;inset:0 auto 0 0;border-radius:7px;transition:width .5s}
+.bar span{position:absolute;right:8px;top:0;line-height:22px;font:700 13px "JetBrains Mono",monospace}
+.num{font-family:"JetBrains Mono",monospace;text-align:right;white-space:nowrap;font-size:14px}
+.hrow{cursor:default;color:var(--mute);font-size:13px}.hrow:hover{background:none}
+.det{grid-column:1/-1;display:none;gap:10px;grid-template-columns:repeat(4,minmax(0,1fr));padding:6px 0 4px}
+.row.open .det{display:grid}
+.det div{background:var(--panel2);border-radius:10px;padding:8px 10px;font-size:13px;color:var(--mute)}
+.det b{display:block;color:var(--ink);font:700 15px "JetBrains Mono",monospace}
+@media(max-width:640px){.row{grid-template-columns:28px minmax(0,1fr) 74px}.row .bar{grid-column:2/-1;grid-row:2}.row .c2{display:none}.det{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<section class="band" id="rangliste"><div class="wrap">
+  <h2>Intelligenz-Rangliste</h2>
+  <p class="sub">Der Intelligenz-Index fasst viele Tests (Wissen, Logik, Mathe, Programmieren) zu einer Zahl zusammen. Antippen zeigt Details.</p>
+  <div class="card">
+    <div class="tools">
+      <input id="q" type="search" placeholder="Modell oder Firma suchen …" aria-label="Suche">
+      <select id="sort" aria-label="Sortierung">
+        <option value="iq">Nach Intelligenz</option><option value="cost">Günstigste zuerst</option><option value="time">Schnellste zuerst</option><option value="value">Bestes Preis-Leistung</option>
+      </select>
+    </div>
+    <div class="chips" id="chips"></div>
+    <div class="row hrow"><div class="r">#</div><div>Modell</div><div class="c2">Intelligenz-Index</div><div class="num">Kosten</div><div class="num c2">Zeit</div></div>
+    <div id="list"></div>
+    <p id="leer" class="sub" style="display:none;margin:16px 6px">Kein Modell gefunden.</p>
+  </div>
+</div></section>
+
+<style>
+.leg{display:flex;flex-wrap:wrap;gap:12px;font-size:13px;color:var(--mute);margin-top:10px}
+.leg span{display:flex;align-items:center;gap:6px}
+#tip{position:absolute;pointer-events:none;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:8px 10px;font-size:13px;display:none;z-index:2;box-shadow:0 8px 24px #0006;max-width:220px}
+</style>
+<section class="band" id="preis"><div class="wrap">
+  <h2>Preis/Leistung: Intelligenz gegen Kosten</h2>
+  <p class="sub">Je weiter oben links, desto mehr Intelligenz fürs Geld. Kosten = was eine typische Testaufgabe über die Schnittstelle kostet (logarithmische Skala).</p>
+  <div class="card">
+    <div class="fig" id="fig"><svg id="sc" role="img" aria-label="Streudiagramm Intelligenz gegen Kosten"></svg><div id="tip"></div></div>
+    <div class="leg" id="leg"></div>
+  </div>
+</div></section>
+
+<style>
+#fach table{width:100%;border-collapse:collapse;font-size:14px}
+#fach th,#fach td{padding:9px 8px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+#fach th:first-child,#fach td:first-child{text-align:left;white-space:normal;min-width:170px}
+#fach th{color:var(--mute);font-weight:500;font-size:13px}
+.hc{font:700 14px "JetBrains Mono",monospace;border-radius:7px;padding:3px 8px;display:inline-block;min-width:42px;text-align:center}
+</style>
+<section class="band" id="fach"><div class="wrap">
+  <h2>Stärken nach Fachbereich</h2>
+  <p class="sub">Fach-Indizes für Berufsaufgaben. Je grüner, desto besser. Ein Stern markiert den Besten der Spalte.</p>
+  <div class="card scroll"><table id="ft"></table></div>
+</div></section>
+
+<style>
+.news{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px}
+.news div{background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-weight:600}
+.news small{display:block;color:var(--mute);font-weight:400;font-size:13px}
+</style>
+<section class="band" id="neu"><div class="wrap">
+  <h2>Neu getestet</h2>
+  <p class="sub">Modelle, die zwischen 18.11. und 03.12.2026 neu aufgenommen wurden.</p>
+  <div class="news" id="news"></div>
+</div></section>
+
+<style>
+.lex{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px}
+.lex h3{font-size:16px;margin:0 0 6px;color:var(--acc)}
+.lex p{margin:0;color:var(--mute);font-size:15px}
+footer{border-top:1px solid var(--line);padding:22px 0 40px;color:var(--mute);font-size:14px}
+footer a{color:var(--acc)}
+</style>
+<section class="band" id="lexikon"><div class="wrap">
+  <h2>Was bedeuten die Werte?</h2>
+  <p class="sub">Kurz erklärt – damit du die Zahlen richtig liest.</p>
+  <div class="lex">
+    <div class="card"><h3>Intelligenz-Index</h3><p>Ein Gesamtwert aus vielen schweren Tests. Höher ist besser. Ein Unterschied von 2–3 Punkten ist im Alltag kaum spürbar.</p></div>
+    <div class="card"><h3>Kosten pro Aufgabe</h3><p>Was das Modell über die Programmier-Schnittstelle (API) für eine typische Testaufgabe kostet, in US-Dollar. Für dein Claude-Abo zahlst du nichts extra.</p></div>
+    <div class="card"><h3>Zeit pro Aufgabe</h3><p>Wie lange das Modell im Schnitt braucht, bis eine Testaufgabe fertig ist – in Minuten. Modelle, die lange „nachdenken“, sind oft klüger, aber langsamer.</p></div>
+    <div class="card"><h3>Erste Antwort</h3><p>Sekunden, bis das erste Wort der eigentlichen Antwort kommt. Davor denkt das Modell intern nach.</p></div>
+    <div class="card"><h3>Kontextfenster</h3><p>Wie viel Text das Modell auf einmal „im Kopf“ behalten kann. 1M = rund eine Million Tokens, das sind etwa 700.000 Wörter.</p></div>
+    <div class="card"><h3>Max, Xhigh, High</h3><p>Die Denkstufe, mit der getestet wurde. Höhere Stufe = mehr Nachdenken, bessere Ergebnisse, aber teurer und langsamer.</p></div>
+  </div>
+</div></section>
+
+<footer><div class="wrap">
+  Quelle aller Werte: <a href="https://artificialanalysis.ai/leaderboards/models">artificialanalysis.ai</a> (abgerufen am 04.12.2026). Eigene Darstellung, nicht mit Artificial Analysis verbunden. Die Werte ändern sich laufend – für den neuesten Stand die Quelle öffnen.
+</div></footer>
+
+<script>
+{
+const F={Anthropic:'#e0875f',OpenAI:'#10b981',Google:'#4f8ef7',Meta:'#a78bfa',Alibaba:'#f97316',Kimi:'#f43f5e','Z AI':'#14b8a6',StepFun:'#eab308',Amazon:'#facc15',SpaceXAI:'#94a3b8',Tencent:'#38bdf8',DeepSeek:'#6366f1',Baidu:'#ef4444','Thinking Machines':'#ec4899',Xiaomi:'#fb923c',InclusionAI:'#84cc16',MiniMax:'#d946ef','Joy Future Academy':'#22c55e',Mistral:'#f59e0b','Sapiens AI':'#06b6d4','Multiverse Computing':'#c084fc'};
+// [Name, Firma, Index, Kosten $, Zeit min, Erste Antwort s, Kontext]
+const D=[
+['Claude Fable 5.2 (Max)','Anthropic',65,26.54,42.0,200.28,'1M'],
+['GPT-6.2 Astra (Max)','OpenAI',62,4.00,18.4,184.37,'1M'],
+['Gemini 4 Neon (Xhigh)','Google',62,6.44,26.4,58.78,'1M'],
+['Gemini 4 Carbon (High)','Google',60,7.76,39.2,89.28,'1M'],
+['Claude Opus 5.5 (Max)','Anthropic',59,10.04,25.4,314.24,'1M'],
+['GPT-6.2 Sol (Max)','OpenAI',57,1.01,12.2,113.99,'1M'],
+['Claude Sonnet 5.5 (Max)','Anthropic',55,10.02,31.8,220.38,'1M'],
+['Gemini 4 Hydrogen (Xhigh)','Google',54,3.16,15.6,43.86,'1M'],
+['GPT-6.1 Terra (Max)','OpenAI',51,0.96,19.1,221.48,'1M'],
+['Gemini 4 Argon (High)','Google',51,7.06,25.0,31.15,'1M'],
+['Muse Wonder Full (Max)','Meta',50,null,null,null,'1M'],
+['Kimi K3.1 Pro','Kimi',47,3.68,38.1,153.39,'1M'],
+['Muse Wonder (Max)','Meta',44,6.95,17.6,26.35,'1M'],
+['Qwen4 Max','Alibaba',43,3.27,19.2,51.55,'984k'],
+['GLM-5.4 (Max)','Z AI',42,5.08,15.1,32.66,'1M'],
+['Step 5','StepFun',40,1.48,7.9,26.98,'1M'],
+['Amazon Ergo','Amazon',38,1.67,7.9,16.19,'1M'],
+['Claude Haiku 5.5 (Max)','Anthropic',37,0.41,15.2,178.30,'1M'],
+['Muse Ember (Max)','Meta',36,0.14,4.2,6.50,'1M'],
+['Grok 4.7 (Xhigh)','SpaceXAI',35,7.77,20.2,42.86,'500k'],
+['Tencent Hy4','Tencent',35,1.03,13.5,82.56,'1M'],
+['DeepSeek V4.1 Flash (Max)','DeepSeek',32,0.60,14.6,41.19,'1M'],
+['GLM-5.3 (Max)','Z AI',32,5.01,23.6,56.05,'1M'],
+['ERNIE 5.5 Flash Preview','Baidu',31,1.14,15.5,13.73,'1M'],
+['Inkling 2 Small','Thinking Machines',31,1.18,23.4,33.16,'1M'],
+['MiMo-V2.6-Pro','Xiaomi',30,0.26,42.5,46.11,'1M'],
+['Ling 3.1 Flash','InclusionAI',30,3.19,null,null,'1M'],
+['MiniMax-M3.1-Flash','MiniMax',29,0.49,19.1,52.49,'1M'],
+['Qwen3.8-Flash-Next','Alibaba',28,0.57,29.4,67.72,'256k'],
+['JoyAI-VL-Preview','Joy Future Academy',28,null,null,null,'1M'],
+['GPT-6 Luna (Max)','OpenAI',28,0.15,9.0,51.84,'1M'],
+['GLM-5.3-Flash (Max)','Z AI',28,0.58,42.2,104.74,'1M'],
+['MiMo-V2.6-Flash','Xiaomi',27,0.13,66.1,27.19,'1M'],
+['Mistral Large 4 (High)','Mistral',26,2.06,15.5,70.78,'1M'],
+['Muse Spark Open (Xhigh)','Meta',25,1.77,5.7,10.56,'1M'],
+['Qwen4 35B A3B (Xhigh)','Alibaba',25,0.55,14.3,13.66,'984k'],
+['Tencent Hy4 Flash','Tencent',24,0.0562,4.5,21.19,'1M'],
+['Agnes 2.5 Pro Theta','Sapiens AI',24,0.45,32.8,10.62,'1M'],
+['Ling-3.2-air','InclusionAI',23,null,null,null,'1M'],
+['Quasar 1.2 358B (Max)','Multiverse Computing',23,0.13,17.6,47.09,'1M'],
+['DeepSeek V4 Pro (Max)','DeepSeek',23,1.77,21.9,66.60,'1M']
+].map((r,i)=>({rank:i+1,n:r[0],f:r[1],iq:r[2],c:r[3],t:r[4],l:r[5],ctx:r[6],val:r[3]?r[2]/r[3]:null}));
+
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+const de=(x,d=2)=>x==null?'–':x.toLocaleString('de-DE',{minimumFractionDigits:d,maximumFractionDigits:d});
+const usd=x=>x==null?'–':(x<0.1?de(x,3):de(x))+' $';
+const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+
+/* Farbschema */
+const ts=$('#theme');
+function applyTheme(v){
+  const dark=matchMedia('(prefers-color-scheme: dark)').matches;
+  const t=v==='auto'?(dark?'dunkel':'hell'):v;
+  if(t==='dunkel')document.documentElement.removeAttribute('data-t');else document.documentElement.dataset.t=t;
+  draw();
+}
+ts.value=store.get('kiv-theme')||'auto';
+ts.addEventListener('change',()=>{store.set('kiv-theme',ts.value);applyTheme(ts.value)});
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change',()=>applyTheme(ts.value));
+
+/* Kacheln */
+const withC=D.filter(d=>d.c!=null&&d.t!=null);
+const top=D[0];
+const bestVal=withC.filter(d=>d.iq>=50).sort((a,b)=>b.val-a.val)[0];
+const fast=withC.filter(d=>d.iq>=40).sort((a,b)=>a.t-b.t)[0];
+const cheap=withC.filter(d=>d.iq>=30).sort((a,b)=>a.c-b.c)[0];
+const tile=(k,v,d,n,f,cls='')=>`<div class="card tile ${cls}" style="--c:${F[f]}"><div><div class="k">${k}</div><div class="v">${v}</div><div class="n">${esc(n)}</div></div><div class="d">${d}</div>${cls?`<div class="meter"><b style="width:${top.iq}%"></b></div>`:''}</div>`;
+$('#bento').innerHTML=
+  tile('Klügstes Modell',top.iq,`${esc(top.f)} · Intelligenz-Index von 100 · ${usd(top.c)} pro Aufgabe`,top.n,top.f,'big')+
+  tile('Bestes Preis-Leistung (ab 50)',usd(bestVal.c),`Index ${bestVal.iq} · ${esc(bestVal.f)}`,bestVal.n,bestVal.f)+
+  tile('Schnellstes (ab 40)',de(fast.t,1)+' min',`Index ${fast.iq} · ${esc(fast.f)}`,fast.n,fast.f)+
+  tile('Günstigstes (ab 30)',usd(cheap.c),`Index ${cheap.iq} · ${esc(cheap.f)}`,cheap.n,cheap.f)+
+  tile('Getestete Modelle','774',`davon 41 hier gezeigt`,'Artificial Analysis','Google');
+
+/* Firmen-Filter */
+const firms=[...new Set(D.map(d=>d.f))];
+let sel=new Set();
+$('#chips').innerHTML=`<button class="chip" data-f="" aria-pressed="true">Alle</button>`+firms.map(f=>`<button class="chip" data-f="${esc(f)}" aria-pressed="false"><span class="dot" style="background:${F[f]}"></span>${esc(f)}</button>`).join('');
+$('#chips').addEventListener('click',e=>{
+  const b=e.target.closest('.chip');if(!b)return;const f=b.dataset.f;
+  if(!f)sel.clear();else sel.has(f)?sel.delete(f):sel.add(f);
+  for(const c of document.querySelectorAll('.chip'))c.setAttribute('aria-pressed',c.dataset.f?sel.has(c.dataset.f):sel.size===0);
+  render();draw();
+});
+
+/* Rangliste */
+$('#sort').value=store.get('kiv-sort')||'iq';
+function render(){
+  const q=$('#q').value.trim().toLowerCase(),s=$('#sort').value;store.set('kiv-sort',s);
+  let L=D.filter(d=>(!sel.size||sel.has(d.f))&&(!q||(d.n+' '+d.f).toLowerCase().includes(q)));
+  const nz=(a,b,k,dir)=>(a[k]==null)-(b[k]==null)||dir*(a[k]-b[k]);
+  if(s==='cost')L.sort((a,b)=>nz(a,b,'c',1));
+  if(s==='time')L.sort((a,b)=>nz(a,b,'t',1));
+  if(s==='value')L.sort((a,b)=>nz(a,b,'val',-1));
+  $('#leer').style.display=L.length?'none':'block';
+  $('#list').innerHTML=L.map(d=>`<div class="row" tabindex="0">
+    <div class="r">${d.rank}</div>
+    <div class="nm">${esc(d.n)}<small>${esc(d.f)}</small></div>
+    <div class="bar"><b style="width:${d.iq/70*100}%;background:${F[d.f]}"></b><span>${d.iq}</span></div>
+    <div class="num">${usd(d.c)}</div>
+    <div class="num c2">${d.t==null?'–':de(d.t,1)+' min'}</div>
+    <div class="det"><div>Intelligenz<b>${d.iq}</b></div><div>Kosten/Aufgabe<b>${usd(d.c)}</b></div><div>Zeit/Aufgabe<b>${d.t==null?'–':de(d.t,1)+' min'}</b></div><div>Erste Antwort<b>${d.l==null?'–':de(d.l,0)+' s'}</b></div><div>Kontext<b>${esc(d.ctx)}</b></div><div>Punkte pro Dollar<b>${d.val==null?'–':de(d.val,1)}</b></div></div>
+  </div>`).join('');
+}
+$('#list').addEventListener('click',e=>{const r=e.target.closest('.row');if(r)r.classList.toggle('open')});
+$('#list').addEventListener('keydown',e=>{if(e.key==='Enter'){const r=e.target.closest('.row');if(r)r.classList.toggle('open')}});
+$('#q').addEventListener('input',render);$('#sort').addEventListener('change',render);
+
+/* Streudiagramm */
+const sc=$('#sc'),tip=$('#tip');
+function draw(){
+  const W=sc.clientWidth,H=sc.clientHeight;if(!W)return;
+  const css=getComputedStyle(document.documentElement),mute=css.getPropertyValue('--mute'),line=css.getPropertyValue('--line'),ink=css.getPropertyValue('--ink');
+  const small=W<520,m={l:small?34:46,r:14,t:14,b:small?34:42};
+  const P=withC.filter(d=>!sel.size||sel.has(d.f));
+  const lx=v=>Math.log10(v),x0=lx(0.04),x1=lx(40);
+  const X=v=>m.l+(lx(v)-x0)/(x1-x0)*(W-m.l-m.r),Y=v=>H-m.b-(v-20)/(70-20)*(H-m.t-m.b);
+  let g='';
+  [20,30,40,50,60,70].forEach(v=>{g+=`<line x1="${m.l}" x2="${W-m.r}" y1="${Y(v)}" y2="${Y(v)}" stroke="${line}"/><text x="${m.l-6}" y="${Y(v)+4}" fill="${mute}" font-size="12" text-anchor="end">${v}</text>`});
+  [0.05,0.1,0.5,1,5,10,25].filter(v=>!small||[0.1,1,10].includes(v)).forEach(v=>{g+=`<text x="${X(v)}" y="${H-m.b+18}" fill="${mute}" font-size="12" text-anchor="middle">${String(v).replace('.',',')} $</text>`});
+  g+=`<text x="${W-m.r}" y="${H-4}" fill="${mute}" font-size="12" text-anchor="end">Kosten pro Aufgabe →</text>`;
+  g+=`<text x="${m.l+4}" y="${m.t+12}" fill="${mute}" font-size="12">↑ Intelligenz</text>`;
+  const lab=new Set(small?[]:['Claude Fable 5.2 (Max)','GPT-6.2 Astra (Max)','GPT-6.2 Sol (Max)','Gemini 4 Neon (Xhigh)','Claude Opus 5.5 (Max)','Muse Ember (Max)','Tencent Hy4 Flash']);
+  P.forEach((d,i)=>{const cx=X(d.c),cy=Y(d.iq);
+    g+=`<circle data-i="${D.indexOf(d)}" cx="${cx}" cy="${cy}" r="${small?6:8}" fill="${F[d.f]}" fill-opacity=".85" stroke="${ink}" stroke-opacity=".25" style="cursor:pointer"/>`;
+    if(lab.has(d.n)&&sel.size===0){const right=cx<W-170;g+=`<text x="${cx+(right?12:-12)}" y="${cy+4}" fill="${ink}" font-size="12" text-anchor="${right?'start':'end'}" style="paint-order:stroke;stroke:var(--panel);stroke-width:4px">${esc(d.n.replace(/ \(.*\)/,''))}</text>`}
+  });
+  sc.innerHTML=g;
+  $('#leg').innerHTML=[...new Set(P.map(d=>d.f))].map(f=>`<span><i class="dot" style="background:${F[f]}"></i>${esc(f)}</span>`).join('');
+}
+function showTip(e){
+  const c=e.target.closest('circle');if(!c){tip.style.display='none';return}
+  const d=D[+c.dataset.i],fr=$('#fig').getBoundingClientRect();
+  tip.innerHTML=`<b>${esc(d.n)}</b><br>${esc(d.f)}<br>Index ${d.iq} · ${usd(d.c)} · ${de(d.t,1)} min`;
+  tip.style.display='block';
+  const x=e.clientX-fr.left,y=e.clientY-fr.top;
+  tip.style.left=Math.min(x+12,fr.width-230)+'px';tip.style.top=Math.max(y-70,0)+'px';
+}
+sc.addEventListener('pointermove',showTip);sc.addEventListener('click',showTip);
+sc.addEventListener('pointerleave',()=>tip.style.display='none');
+const ro=new ResizeObserver(draw);ro.observe(sc);
+
+/* Fachbereiche */
+const cols=['Finanzen','Strategie','Recht','Medizin','Technik','Wirtschaft'];
+const FB=[
+['Claude Fable 5.2 (Max)','Anthropic',65,67,63,65,73,67],
+['Gemini 4 Neon (Xhigh)','Google',65,64,64,60,67,62],
+['GPT-6.2 Astra (Max)','OpenAI',61,63,59,57,67,61],
+['Gemini 4 Carbon (High)','Google',63,61,62,57,65,60],
+['Claude Opus 5.5 (Max)','Anthropic',59,61,58,58,65,60],
+['GPT-6.2 Sol (Max)','OpenAI',57,59,55,53,61,57],
+['Gemini 4 Hydrogen (Xhigh)','Google',58,58,57,53,60,55],
+['Claude Sonnet 5.5 (Max)','Anthropic',56,58,52,54,59,54],
+['Muse Wonder Full (Max)','Meta',55,58,51,52,55,54],
+['Kimi K3.1 Pro','Kimi',53,58,49,52,51,50],
+['Qwen4 Max','Alibaba',54,57,50,48,50,51],
+['Muse Wonder (Max)','Meta',51,54,47,49,50,50],
+['Step 5','StepFun',52,53,47,47,48,48],
+['GPT-6.1 Terra (Max)','OpenAI',49,50,46,45,55,48],
+['Grok 4.7 (Xhigh)','SpaceXAI',52,55,47,47,42,46]];
+const mx=cols.map((_,j)=>Math.max(...FB.map(r=>r[j+2])));
+const heat=v=>{const p=Math.max(0,Math.min(1,(v-42)/(73-42)));return `background:hsl(${Math.round(10+p*140)} 70% 45% / .28)`};
+$('#ft').innerHTML=`<thead><tr><th>Modell</th>${cols.map(c=>`<th>${c}</th>`).join('')}</tr></thead><tbody>`+
+  FB.map(r=>`<tr><td><span class="dot" style="background:${F[r[1]]};display:inline-block;margin-right:8px"></span>${esc(r[0])}</td>${r.slice(2).map((v,j)=>`<td><span class="hc" style="${heat(v)}">${v}${v===mx[j]?'★':''}</span></td>`).join('')}</tr>`).join('')+'</tbody>';
+
+/* Neu */
+const N=[['Gemini 4 Neon','Google · 4 Denkstufen'],['Step 5','StepFun'],['Amazon Ergo','Amazon'],['Qwen4 35B A3B (Xhigh)','Alibaba'],['Tencent Hy4 Flash','Tencent'],['ERNIE 5.5 Flash Preview','Baidu'],['Quasar 1.2 358B','Multiverse Computing'],['Ling-3.2-air','InclusionAI'],['LingSante-3.1-flash','InclusionAI'],['Inkling 2 Mini','Thinking Machines'],['MiniCPM5-15B-A2.5B','OpenBMB'],['Mi:dm K 3.0 Pro','KT']];
+$('#news').innerHTML=N.map(n=>`<div>${esc(n[0])}<small>${esc(n[1])}</small></div>`).join('');
+
+render();applyTheme(ts.value);
+}
+</script>
+</body>
+</html>
