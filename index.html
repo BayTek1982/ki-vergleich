@@ -106,7 +106,7 @@ header{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 88
 </style>
 <section class="band" id="rangliste"><div class="wrap">
   <h2>Intelligenz-Rangliste</h2>
-  <p class="sub">Der Intelligenz-Index fasst viele Tests (Wissen, Logik, Mathe, Programmieren) zu einer Zahl zusammen. Antippen zeigt Details.</p>
+  <p class="sub">Der Intelligenz-Index fasst neun schwere Prüfungen aus vier Bereichen (Büroarbeit, Programmieren, Wissenschaft, Allgemeinwissen) zu einer Zahl zusammen. Antippen zeigt Details. Was genau getestet wird, steht unter <a href="#lexikon" style="color:var(--acc)">Erklärung</a>.</p>
   <div class="card">
     <div class="tools">
       <input id="q" type="search" placeholder="Modell oder Firma suchen …" aria-label="Suche">
@@ -170,9 +170,13 @@ footer a{color:var(--acc)}
   <h2>Was bedeuten die Werte?</h2>
   <p class="sub">Kurz erklärt – damit du die Zahlen richtig liest.</p>
   <div class="lex">
-    <div class="card"><h3>Intelligenz-Index</h3><p>Ein Gesamtwert aus vielen schweren Tests. Höher ist besser. Ein Unterschied von 2–3 Punkten ist im Alltag kaum spürbar.</p></div>
-    <div class="card"><h3>Kosten pro Aufgabe</h3><p>Was das Modell über die Programmier-Schnittstelle (API) für eine typische Testaufgabe kostet, in US-Dollar. Für dein Claude-Abo zahlst du nichts extra.</p></div>
-    <div class="card"><h3>Zeit pro Aufgabe</h3><p>Wie lange das Modell im Schnitt braucht, bis eine Testaufgabe fertig ist – in Minuten. Modelle, die lange „nachdenken“, sind oft klüger, aber langsamer.</p></div>
+    <div class="card"><h3>Intelligenz-Index</h3><p>Ein Gesamtwert aus neun schweren Prüfungen in vier Bereichen, jeder Bereich zählt 25 %. Höher ist besser. Ein Unterschied von 2–3 Punkten ist im Alltag kaum spürbar.</p></div>
+    <div class="card"><h3>1. Büroarbeit (25 %)</h3><p>Aufgaben wie im echten Job: mehrwöchige Projekte mit fertigen Dateien als Ergebnis, Abläufe über mehrere Online-Programme (ein Verstoß gegen eine Sicherheitsregel gibt null Punkte) und Fragen zu langen Fach-PDFs.</p></div>
+    <div class="card"><h3>2. Programmieren (25 %)</h3><p>Das Modell ändert echte Open-Source-Programme, automatische Tests prüfen, ob alles funktioniert. Dazu kommen Aufgaben in der Kommandozeile (Terminal).</p></div>
+    <div class="card"><h3>3. Wissenschaft (25 %)</h3><p>Forschungsabläufe in der Kommandozeile und 40 sehr schwere Physik-Aufgaben, die von einem offiziellen Server bewertet werden.</p></div>
+    <div class="card"><h3>4. Allgemeinwissen (25 %)</h3><p>Stimmen die Fakten, und erfindet das Modell nichts? Wer lieber „weiß ich nicht“ sagt als zu raten, schneidet besser ab. Dazu 1.000 Expertenfragen aus „Humanity’s Last Exam“.</p></div>
+    <div class="card"><h3>Kosten pro Aufgabe</h3><p>Was das Modell über die Programmier-Schnittstelle (API) für eine typische Testaufgabe kostet, in US-Dollar – berechnet aus der Textmenge (Tokens), die der Anbieter meldet. Für dein Claude-Abo zahlst du nichts extra.</p></div>
+    <div class="card"><h3>Zeit pro Aufgabe</h3><p>Wie lange das Modell im Schnitt für eine Testaufgabe braucht, in Minuten. Geschätzt aus Textmenge und Schreibgeschwindigkeit, keine Stoppuhr-Messung. Modelle, die lange „nachdenken“, sind oft klüger, aber langsamer.</p></div>
     <div class="card"><h3>Erste Antwort</h3><p>Sekunden, bis das erste Wort der eigentlichen Antwort kommt. Davor denkt das Modell intern nach.</p></div>
     <div class="card"><h3>Kontextfenster</h3><p>Wie viel Text das Modell auf einmal „im Kopf“ behalten kann. 1M = rund eine Million Tokens, das sind etwa 700.000 Wörter.</p></div>
     <div class="card"><h3>Max, Xhigh, High</h3><p>Die Denkstufe, mit der getestet wurde. Höhere Stufe = mehr Nachdenken, bessere Ergebnisse, aber teurer und langsamer.</p></div>
