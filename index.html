@@ -78,7 +78,7 @@ header{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 88
 </style>
 <section class="band hero"><div class="wrap">
   <h1>Welche KI ist die klügste – und welche lohnt sich?</h1>
-  <p class="sub">Unabhängige Testwerte von 42 aktuellen Sprachmodellen: Intelligenz-Index, Kosten und Zeit pro Aufgabe. Stand 09.12.2026, Daten von Artificial Analysis.</p>
+  <p class="sub">Unabhängige Testwerte von 42 aktuellen Sprachmodellen: Intelligenz-Index, Kosten und Zeit pro Aufgabe. Stand 12.12.2026, Daten von Artificial Analysis.</p>
   <div class="bento" id="bento"></div>
 </div></section>
 
@@ -159,7 +159,7 @@ a.pl{color:inherit;text-decoration:underline dotted;text-underline-offset:3px}a.
 </style>
 <section class="band" id="neu"><div class="wrap">
   <h2>Neu getestet</h2>
-  <p class="sub">Modelle, die zwischen 23.11. und 07.12.2026 neu aufgenommen wurden.</p>
+  <p class="sub">Modelle, die zwischen 04.12. und 10.12.2026 neu aufgenommen wurden.</p>
   <div class="news" id="news"></div>
 </div></section>
 
@@ -188,61 +188,61 @@ footer a{color:var(--acc)}
 </div></section>
 
 <footer><div class="wrap">
-  Quelle aller Werte: <a href="https://artificialanalysis.ai/leaderboards/models">artificialanalysis.ai</a> (abgerufen am 09.12.2026). Eigene Darstellung, nicht mit Artificial Analysis verbunden. Die Werte ändern sich laufend – für den neuesten Stand die Quelle öffnen.
+  Quelle aller Werte: <a href="https://artificialanalysis.ai/leaderboards/models">artificialanalysis.ai</a> (abgerufen am 12.12.2026). Eigene Darstellung, nicht mit Artificial Analysis verbunden. Die Werte ändern sich laufend – für den neuesten Stand die Quelle öffnen.
 </div></footer>
 
 <script>
 {
-const F={Anthropic:'#e0875f',OpenAI:'#10b981',Google:'#4f8ef7',Meta:'#a78bfa',Alibaba:'#f97316',Kimi:'#f43f5e','Z AI':'#14b8a6',StepFun:'#eab308',Amazon:'#facc15',SpaceXAI:'#94a3b8',Tencent:'#38bdf8',DeepSeek:'#6366f1',Baidu:'#ef4444','Thinking Machines':'#ec4899',Xiaomi:'#fb923c',InclusionAI:'#84cc16',MiniMax:'#d946ef','Joy Future Academy':'#22c55e',Mistral:'#f59e0b','Sapiens AI':'#06b6d4','Multiverse Computing':'#c084fc',Upstage:'#7dd3fc'};
+const F={Reflection:'#fb7185',Anthropic:'#e0875f',OpenAI:'#10b981',Google:'#4f8ef7',Meta:'#a78bfa',Alibaba:'#f97316',Kimi:'#f43f5e','Z AI':'#14b8a6',StepFun:'#eab308',Amazon:'#facc15',SpaceXAI:'#94a3b8',Tencent:'#38bdf8',DeepSeek:'#6366f1',Baidu:'#ef4444','Thinking Machines':'#ec4899',Xiaomi:'#fb923c',InclusionAI:'#84cc16',MiniMax:'#d946ef','Joy Future Academy':'#22c55e',Mistral:'#f59e0b','Sapiens AI':'#06b6d4','Multiverse Computing':'#c084fc',Upstage:'#7dd3fc'};
 // [Name, Firma, Index, Kosten $, Zeit min, Erste Antwort s, Kontext]
 const D=[
-['Claude Fable 5.2 (Max)','Anthropic',65,26.54,41.2,239.72,'1M'],
-['GPT-6.2 Astra (Max)','OpenAI',62,4.00,17.8,224.43,'1M'],
-['Gemini 4 Neon (Xhigh)','Google',62,6.44,25.2,59.60,'1M'],
-['Gemini 4 Carbon (High)','Google',60,7.76,31.4,74.91,'1M'],
-['Claude Opus 5.5 (Max)','Anthropic',59,10.04,24.4,334.99,'1M'],
-['GPT-6.2 Sol (Max)','OpenAI',57,1.01,10.6,107.42,'1M'],
-['Claude Sonnet 5.5 (Max)','Anthropic',55,10.02,33.0,261.64,'1M'],
-['Gemini 4 Hydrogen (Xhigh)','Google',54,3.16,14.1,44.61,'1M'],
-['GPT-6.1 Terra (Max)','OpenAI',51,0.96,15.2,182.37,'1M'],
-['Gemini 4 Argon (High)','Google',51,7.06,31.7,47.90,'1M'],
+['Claude Fable 5.2 (Max)','Anthropic',65,26.54,42.0,241.67,'1M'],
+['GPT-6.3 Astra (Max)','OpenAI',64,6.13,null,null,'1M'],
+['Gemini 4 Neon (Xhigh)','Google',62,6.44,22.7,53.90,'1M'],
+['Gemini 4 Carbon (High)','Google',60,7.76,26.2,67.44,'1M'],
+['Claude Opus 5.5 (Max)','Anthropic',59,10.04,24.8,339.61,'1M'],
+['GPT-6.2 Sol (Max)','OpenAI',57,1.01,12.3,130.70,'1M'],
+['Claude Sonnet 5.5 (Max)','Anthropic',55,10.02,32.6,261.60,'1M'],
+['Gemini 4 Hydrogen (Xhigh)','Google',54,3.16,13.9,41.61,'1M'],
+['GPT-6.1 Terra (Max)','OpenAI',51,0.96,16.5,193.84,'1M'],
+['Gemini 4 Argon (High)','Google',51,7.06,33.2,42.33,'1M'],
 ['Muse Wonder Full (Max)','Meta',50,null,null,null,'1M'],
-['MiniMax-M4 (Max)','MiniMax',47,1.74,20.6,83.56,'1M'],
-['Kimi K3.1 Pro','Kimi',47,3.68,35.3,150.02,'1M'],
-['Muse Wonder (Max)','Meta',44,6.95,18.8,27.42,'1M'],
-['Qwen4 Max','Alibaba',43,3.27,19.1,67.89,'984k'],
-['GLM-5.4 (Max)','Z AI',42,5.08,13.5,42.28,'1M'],
-['Muse Ember 1.1 (Max)','Meta',41,0.0773,4.3,8.99,'1M'],
-['Step 5','StepFun',40,1.48,7.6,29.24,'1M'],
-['Amazon Ergo','Amazon',38,1.67,6.8,15.47,'1M'],
-['Claude Haiku 5.5 (Max)','Anthropic',37,0.41,14.8,183.69,'1M'],
-['Grok 4.7 (Xhigh)','SpaceXAI',35,7.77,18.9,47.73,'500k'],
-['Tencent Hy4','Tencent',35,1.03,13.4,104.21,'1M'],
-['Ling 3.2 Flash','InclusionAI',33,0.76,28.2,32.42,'1M'],
-['DeepSeek V4.1 Flash (Max)','DeepSeek',32,0.60,10.7,29.99,'1M'],
-['ERNIE 5.5 Flash Preview','Baidu',31,1.14,12.9,14.34,'1M'],
-['Inkling 2 Small','Thinking Machines',31,1.18,19.9,41.97,'1M'],
-['MiMo-V2.6-Pro','Xiaomi',30,0.26,37.1,48.01,'1M'],
-['MiniMax-M3.1-Flash','MiniMax',29,0.49,16.5,47.59,'1M'],
-['Qwen3.8-Flash-Next','Alibaba',28,0.57,24.9,44.62,'256k'],
+['MiniMax-M4 (Max)','MiniMax',47,1.74,30.2,109.89,'1M'],
+['Kimi K3.1 Pro','Kimi',47,3.68,38.1,165.24,'1M'],
+['Muse Wonder (Max)','Meta',44,6.95,16.7,26.18,'1M'],
+['Qwen4 Max','Alibaba',43,3.27,19.5,69.45,'984k'],
+['GLM-5.4 (Max)','Z AI',42,5.08,14.5,45.58,'1M'],
+['Muse Ember 1.1 (Max)','Meta',41,0.0773,6.0,12.87,'1M'],
+['Step 5','StepFun',40,1.48,7.0,27.94,'1M'],
+['Amazon Ergo','Amazon',38,1.67,7.0,15.34,'1M'],
+['Claude Haiku 5.5 (Max)','Anthropic',37,1.87,14.7,171.87,'1M'],
+['Grok 4.7 (Xhigh)','SpaceXAI',35,12.43,18.2,44.89,'500k'],
+['Tencent Hy4','Tencent',35,1.03,13.3,78.19,'1M'],
+['Ling 3.2 Flash','InclusionAI',33,0.76,28.3,35.09,'1M'],
+['DeepSeek V4.1 Flash (Max)','DeepSeek',32,0.60,11.1,34.26,'1M'],
+['Beam 2.0 (Pre-RL Checkpoint)','Reflection',31,null,null,null,'1M'],
+['ERNIE 5.5 Flash Preview','Baidu',31,1.14,13.6,10.62,'1M'],
+['Inkling 2 Small','Thinking Machines',31,1.18,20.6,37.15,'1M'],
+['MiMo-V2.6-Pro','Xiaomi',30,0.26,42.9,49.87,'1M'],
+['MiniMax-M3.1-Flash','MiniMax',29,0.49,19.2,50.91,'1M'],
+['Qwen3.8-Flash-Next','Alibaba',28,0.57,27.4,49.69,'256k'],
 ['JoyAI-VL-Preview','Joy Future Academy',28,null,null,null,'1M'],
-['GPT-6 Luna (Max)','OpenAI',28,0.15,7.9,44.61,'1M'],
-['GLM-5.3-Flash (Max)','Z AI',28,0.58,37.4,78.20,'1M'],
-['MiMo-V2.6-Flash','Xiaomi',27,0.13,59.5,31.99,'1M'],
-['Mistral Large 4 (High)','Mistral',26,2.06,12.4,35.93,'1M'],
-['Muse Spark Open (Xhigh)','Meta',25,1.77,5.4,8.75,'1M'],
-['Qwen4 35B A3B (Xhigh)','Alibaba',25,0.55,18.0,22.32,'984k'],
-['Solar Mini 4.5','Upstage',24,1.02,null,null,'524k'],
-['Tencent Hy4 Flash','Tencent',24,0.0562,4.7,28.51,'1M'],
-['Agnes 2.5 Pro Theta','Sapiens AI',24,0.45,31.2,8.81,'1M'],
+['GPT-6 Luna (Max)','OpenAI',28,0.20,8.3,46.77,'1M'],
+['GLM-5.3-Flash (Max)','Z AI',28,0.58,38.9,89.60,'1M'],
+['MiMo-V2.6-Flash','Xiaomi',27,0.13,64.9,47.12,'1M'],
+['Mistral Large 4 (High)','Mistral',26,2.06,16.3,42.65,'1M'],
+['Muse Spark Open (Xhigh)','Meta',25,1.77,5.4,8.61,'1M'],
+['Qwen4 35B A3B (Xhigh)','Alibaba',25,0.55,27.3,29.20,'984k'],
+['Solar Mini 4.5','Upstage',24,1.02,11.8,17.90,'524k'],
+['Tencent Hy4 Flash','Tencent',24,0.0562,4.8,26.36,'1M'],
+['Agnes 2.5 Pro Theta','Sapiens AI',24,0.45,36.0,9.86,'1M'],
 ['Ling-3.2-air','InclusionAI',23,null,null,null,'1M'],
-['Quasar 1.2 358B (Max)','Multiverse Computing',23,0.13,17.0,35.79,'1M'],
-['DeepSeek V4 Pro (Max)','DeepSeek',23,1.77,16.2,49.46,'1M']
+['Quasar 1.2 358B (Max)','Multiverse Computing',23,0.13,18.3,37.61,'1M']
 ].map((r,i)=>({rank:i+1,n:r[0],f:r[1],iq:r[2],c:r[3],t:r[4],l:r[5],ctx:r[6],val:r[3]?r[2]/r[3]:null}));
 
 const $=s=>document.querySelector(s);
 /* Links: Modellseite bei Artificial Analysis (Preise aller Anbieter) und Preisseite des Herstellers */
-const SLUG={'DeepSeek V4.1 Flash':'deepseek-v4-1-flash-1017','ERNIE 5.5 Flash Preview':'ernie-5-5-flash','JoyAI-VL-Preview':'joyai-vl','LingSante-3.1-flash':'lingsante-3-1-flash-1119'};
+const SLUG={'Beam 2.0':'reflection-beam-2-0-pre-rl-checkpoint','DeepSeek V4.1 Flash':'deepseek-v4-1-flash-1017','ERNIE 5.5 Flash Preview':'ernie-5-5-flash','JoyAI-VL-Preview':'joyai-vl','LingSante-3.1-flash':'lingsante-3-1-flash-1119'};
 const PREIS={Anthropic:'https://www.anthropic.com/pricing',OpenAI:'https://openai.com/api/pricing/',Google:'https://ai.google.dev/gemini-api/docs/pricing',Alibaba:'https://www.alibabacloud.com/help/en/model-studio/model-pricing',Kimi:'https://platform.kimi.ai/docs/pricing/chat','Z AI':'https://docs.z.ai/guides/overview/pricing',Amazon:'https://aws.amazon.com/bedrock/pricing/',SpaceXAI:'https://docs.grok.com/developers/models',DeepSeek:'https://api-docs.deepseek.com/quick_start/pricing',Mistral:'https://mistral.ai/pricing#api-pricing'};
 const base=n=>n.replace(/\s*\(.*\)/,'').trim();
 const aaUrl=n=>'https://artificialanalysis.ai/models/'+encodeURIComponent(SLUG[base(n)]||base(n).toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,''));
@@ -275,7 +275,7 @@ $('#bento').innerHTML=
   tile('Bestes Preis-Leistung (ab 50)',usd(bestVal.c),`Index ${bestVal.iq} · ${esc(bestVal.f)}`,bestVal.n,bestVal.f)+
   tile('Schnellstes (ab 40)',de(fast.t,1)+' min',`Index ${fast.iq} · ${esc(fast.f)}`,fast.n,fast.f)+
   tile('Günstigstes (ab 30)',usd(cheap.c),`Index ${cheap.iq} · ${esc(cheap.f)}`,cheap.n,cheap.f)+
-  tile('Getestete Modelle','779',`davon 42 hier gezeigt`,'Artificial Analysis','Google');
+  tile('Getestete Modelle','791',`davon 42 hier gezeigt`,'Artificial Analysis','Google');
 
 /* Firmen-Filter */
 const firms=[...new Set(D.map(d=>d.f))];
@@ -317,7 +317,7 @@ function draw(){
   const W=sc.clientWidth,H=sc.clientHeight;if(!W)return;
   const css=getComputedStyle(document.documentElement),mute=css.getPropertyValue('--mute'),line=css.getPropertyValue('--line'),ink=css.getPropertyValue('--ink');
   const small=W<520,m={l:small?34:46,r:14,t:14,b:small?34:42};
-  const P=withC.filter(d=>!sel.size||sel.has(d.f));
+  const P=D.filter(d=>d.c!=null&&(!sel.size||sel.has(d.f)));
   const lx=v=>Math.log10(v),x0=lx(0.04),x1=lx(40);
   const X=v=>m.l+(lx(v)-x0)/(x1-x0)*(W-m.l-m.r),Y=v=>H-m.b-(v-20)/(70-20)*(H-m.t-m.b);
   let g='';
@@ -336,7 +336,7 @@ function draw(){
 function showTip(e){
   const c=e.target.closest('circle');if(!c){tip.style.display='none';return}
   const d=D[+c.dataset.i],fr=$('#fig').getBoundingClientRect();
-  tip.innerHTML=`<b>${esc(d.n)}</b><br>${esc(d.f)}<br>Index ${d.iq} · ${usd(d.c)} · ${de(d.t,1)} min`;
+  tip.innerHTML=`<b>${esc(d.n)}</b><br>${esc(d.f)}<br>Index ${d.iq} · ${usd(d.c)}${d.t==null?'':' · '+de(d.t,1)+' min'}`;
   tip.style.display='block';
   const x=e.clientX-fr.left,y=e.clientY-fr.top;
   tip.style.left=Math.min(x+12,fr.width-230)+'px';tip.style.top=Math.max(y-70,0)+'px';
@@ -369,7 +369,7 @@ $('#ft').innerHTML=`<thead><tr><th>Modell</th>${cols.map(c=>`<th>${c}</th>`).joi
   FB.map(r=>`<tr><td><span class="dot" style="background:${F[r[1]]};display:inline-block;margin-right:8px"></span>${esc(r[0])}</td>${r.slice(2).map((v,j)=>`<td><span class="hc" style="${heat(v)}">${v}${v===mx[j]?'★':''}</span></td>`).join('')}</tr>`).join('')+'</tbody>';
 
 /* Neu */
-const N=[['GLM-5.4','Z AI · 3 Denkstufen'],['Ling 3.2 Flash','InclusionAI'],['MiniMax-M4 (Max)','MiniMax'],['Qwen4 35B A3B (Xhigh)','Alibaba'],['MiniCPM5-15B-A2.5B','OpenBMB'],['Tencent Hy4 Flash','Tencent'],['Amazon Ergo','Amazon'],['Step 5','StepFun'],['Mi:dm K 3.0 Pro','KT'],['Quasar 1.2 358B','Multiverse Computing'],['ERNIE 5.5 Flash Preview','Baidu'],['Ling-3.2-air','InclusionAI']];
+const N=[['MAI Code 2.1 (Max)','Microsoft · 10.12.'],['Qwen4 35B A3B','Alibaba · 3 Denkstufen · 10.12.'],['MiniMax-M4','MiniMax · 4 Denkstufen · 09.12.'],['Nanbeige4.3-3B','Nanbeige · 09.12.'],['Solar Mini 4.5','Upstage · 08.12.'],['Muse Ember 1.1 (Max)','Meta · 08.12.'],['GLM-5.4','Z AI · 2 Denkstufen · 07.12.'],['Ling 3.2 Flash','InclusionAI · 05.12.'],['MiniMax-M4 (Max)','MiniMax · 04.12.']];
 $('#news').innerHTML=N.map(n=>`<div>${esc(n[0])}<small>${esc(n[1])}</small></div>`).join('');
 
 render();applyTheme(ts.value);
