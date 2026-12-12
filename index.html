@@ -102,11 +102,15 @@ header{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 88
 .row.open .det{display:grid}
 .det div{background:var(--panel2);border-radius:10px;padding:8px 10px;font-size:13px;color:var(--mute)}
 .det b{display:block;color:var(--ink);font:700 15px "JetBrains Mono",monospace}
+.links{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px;background:none!important;padding:4px 0 0!important}
+.links a{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border-radius:12px;border:1px solid var(--line);background:var(--panel2);color:var(--acc);text-decoration:none;font-weight:600;font-size:14px}
+.links a:hover{border-color:var(--acc)}
+a.pl{color:inherit;text-decoration:underline dotted;text-underline-offset:3px}a.pl:hover{color:var(--acc)}
 @media(max-width:640px){.row{grid-template-columns:28px minmax(0,1fr) 74px}.row .bar{grid-column:2/-1;grid-row:2}.row .c2{display:none}.det{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style>
 <section class="band" id="rangliste"><div class="wrap">
   <h2>Intelligenz-Rangliste</h2>
-  <p class="sub">Der Intelligenz-Index fasst neun schwere Prüfungen aus vier Bereichen (Büroarbeit, Programmieren, Wissenschaft, Allgemeinwissen) zu einer Zahl zusammen. Antippen zeigt Details. Was genau getestet wird, steht unter <a href="#lexikon" style="color:var(--acc)">Erklärung</a>.</p>
+  <p class="sub">Der Intelligenz-Index fasst neun schwere Prüfungen aus vier Bereichen (Büroarbeit, Programmieren, Wissenschaft, Allgemeinwissen) zu einer Zahl zusammen. Antippen zeigt Details und Links zu den Preisen. Was genau getestet wird, steht unter <a href="#lexikon" style="color:var(--acc)">Erklärung</a>.</p>
   <div class="card">
     <div class="tools">
       <input id="q" type="search" placeholder="Modell oder Firma suchen …" aria-label="Suche">
@@ -237,6 +241,11 @@ const D=[
 ].map((r,i)=>({rank:i+1,n:r[0],f:r[1],iq:r[2],c:r[3],t:r[4],l:r[5],ctx:r[6],val:r[3]?r[2]/r[3]:null}));
 
 const $=s=>document.querySelector(s);
+/* Links: Modellseite bei Artificial Analysis (Preise aller Anbieter) und Preisseite des Herstellers */
+const SLUG={'DeepSeek V4.1 Flash':'deepseek-v4-1-flash-1017','ERNIE 5.5 Flash Preview':'ernie-5-5-flash','JoyAI-VL-Preview':'joyai-vl','LingSante-3.1-flash':'lingsante-3-1-flash-1119'};
+const PREIS={Anthropic:'https://www.anthropic.com/pricing',OpenAI:'https://openai.com/api/pricing/',Google:'https://ai.google.dev/gemini-api/docs/pricing',Alibaba:'https://www.alibabacloud.com/help/en/model-studio/model-pricing',Kimi:'https://platform.kimi.ai/docs/pricing/chat','Z AI':'https://docs.z.ai/guides/overview/pricing',Amazon:'https://aws.amazon.com/bedrock/pricing/',SpaceXAI:'https://docs.grok.com/developers/models',DeepSeek:'https://api-docs.deepseek.com/quick_start/pricing',Mistral:'https://mistral.ai/pricing#api-pricing'};
+const base=n=>n.replace(/\s*\(.*\)/,'').trim();
+const aaUrl=n=>'https://artificialanalysis.ai/models/'+encodeURIComponent(SLUG[base(n)]||base(n).toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,''));
 const esc=s=>String(s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
 const de=(x,d=2)=>x==null?'–':x.toLocaleString('de-DE',{minimumFractionDigits:d,maximumFractionDigits:d});
 const usd=x=>x==null?'–':(x<0.1?de(x,3):de(x))+' $';
@@ -293,13 +302,13 @@ function render(){
     <div class="r">${d.rank}</div>
     <div class="nm">${esc(d.n)}<small>${esc(d.f)}</small></div>
     <div class="bar"><b style="width:${d.iq/70*100}%;background:${F[d.f]}"></b><span>${d.iq}</span></div>
-    <div class="num">${usd(d.c)}</div>
+    <div class="num">${d.c==null?'–':`<a class="pl" href="${aaUrl(d.n)}" target="_blank" rel="noopener" title="Preise ansehen">${usd(d.c)}</a>`}</div>
     <div class="num c2">${d.t==null?'–':de(d.t,1)+' min'}</div>
-    <div class="det"><div>Intelligenz<b>${d.iq}</b></div><div>Kosten/Aufgabe<b>${usd(d.c)}</b></div><div>Zeit/Aufgabe<b>${d.t==null?'–':de(d.t,1)+' min'}</b></div><div>Erste Antwort<b>${d.l==null?'–':de(d.l,0)+' s'}</b></div><div>Kontext<b>${esc(d.ctx)}</b></div><div>Punkte pro Dollar<b>${d.val==null?'–':de(d.val,1)}</b></div></div>
+    <div class="det"><div>Intelligenz<b>${d.iq}</b></div><div>Kosten/Aufgabe<b>${usd(d.c)}</b></div><div>Zeit/Aufgabe<b>${d.t==null?'–':de(d.t,1)+' min'}</b></div><div>Erste Antwort<b>${d.l==null?'–':de(d.l,0)+' s'}</b></div><div>Kontext<b>${esc(d.ctx)}</b></div><div>Punkte pro Dollar<b>${d.val==null?'–':de(d.val,1)}</b></div><div class="links"><a href="${aaUrl(d.n)}" target="_blank" rel="noopener">Preise aller Anbieter ↗</a>${PREIS[d.f]?`<a href="${PREIS[d.f]}" target="_blank" rel="noopener">Preisliste bei ${esc(d.f)} ↗</a>`:''}</div></div>
   </div>`).join('');
 }
-$('#list').addEventListener('click',e=>{const r=e.target.closest('.row');if(r)r.classList.toggle('open')});
-$('#list').addEventListener('keydown',e=>{if(e.key==='Enter'){const r=e.target.closest('.row');if(r)r.classList.toggle('open')}});
+$('#list').addEventListener('click',e=>{if(e.target.closest('a'))return;const r=e.target.closest('.row');if(r)r.classList.toggle('open')});
+$('#list').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.target.closest('a')){const r=e.target.closest('.row');if(r)r.classList.toggle('open')}});
 $('#q').addEventListener('input',render);$('#sort').addEventListener('change',render);
 
 /* Streudiagramm */
