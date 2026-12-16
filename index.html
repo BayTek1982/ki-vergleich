@@ -78,7 +78,7 @@ header{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 88
 </style>
 <section class="band hero"><div class="wrap">
   <h1>Welche KI ist die klügste – und welche lohnt sich?</h1>
-  <p class="sub">Unabhängige Testwerte von 42 aktuellen Sprachmodellen: Intelligenz-Index, Kosten und Zeit pro Aufgabe. Stand 12.12.2026, Daten von Artificial Analysis.</p>
+  <p class="sub">Unabhängige Testwerte von 42 aktuellen Sprachmodellen: Intelligenz-Index, Kosten und Zeit pro Aufgabe. Stand 16.12.2026, Daten von Artificial Analysis.</p>
   <div class="bento" id="bento"></div>
 </div></section>
 
@@ -160,7 +160,7 @@ a.pl{color:inherit;text-decoration:underline dotted;text-underline-offset:3px}a.
 </style>
 <section class="band" id="neu"><div class="wrap">
   <h2>Neu getestet</h2>
-  <p class="sub">Modelle, die zwischen 04.12. und 10.12.2026 neu aufgenommen wurden.</p>
+  <p class="sub">Modelle, die zwischen 05.12. und 15.12.2026 neu aufgenommen wurden.</p>
   <div class="news" id="news"></div>
 </div></section>
 
@@ -190,61 +190,61 @@ footer a{color:var(--acc)}
 </div></section>
 
 <footer><div class="wrap">
-  Quelle aller Werte: <a href="https://artificialanalysis.ai/leaderboards/models">artificialanalysis.ai</a> (abgerufen am 12.12.2026). Eigene Darstellung, nicht mit Artificial Analysis verbunden. Die Werte ändern sich laufend – für den neuesten Stand die Quelle öffnen.
+  Quelle aller Werte: <a href="https://artificialanalysis.ai/leaderboards/models">artificialanalysis.ai</a> (abgerufen am 16.12.2026). Eigene Darstellung, nicht mit Artificial Analysis verbunden. Die Werte ändern sich laufend – für den neuesten Stand die Quelle öffnen.
 </div></footer>
 
 <script>
 {
-const F={Reflection:'#fb7185',Anthropic:'#e0875f',OpenAI:'#10b981',Google:'#4f8ef7',Meta:'#a78bfa',Alibaba:'#f97316',Kimi:'#f43f5e','Z AI':'#14b8a6',StepFun:'#eab308',Amazon:'#facc15',SpaceXAI:'#94a3b8',Tencent:'#38bdf8',DeepSeek:'#6366f1',Baidu:'#ef4444','Thinking Machines':'#ec4899',Xiaomi:'#fb923c',InclusionAI:'#84cc16',MiniMax:'#d946ef','Joy Future Academy':'#22c55e',Mistral:'#f59e0b','Sapiens AI':'#06b6d4','Multiverse Computing':'#c084fc',Upstage:'#7dd3fc'};
+const F={Reflection:'#fb7185',Anthropic:'#e0875f',OpenAI:'#10b981',Google:'#4f8ef7',Meta:'#a78bfa',Alibaba:'#f97316',Kimi:'#f43f5e','Z AI':'#14b8a6',StepFun:'#eab308',Amazon:'#facc15',SpaceXAI:'#94a3b8',Tencent:'#38bdf8',DeepSeek:'#6366f1',Baidu:'#ef4444','Thinking Machines':'#ec4899',Xiaomi:'#fb923c',InclusionAI:'#84cc16',MiniMax:'#d946ef','Joy Future Academy':'#22c55e',Mistral:'#f59e0b','Sapiens AI':'#06b6d4','Multiverse Computing':'#c084fc',Upstage:'#7dd3fc','Shanghai Innovation Institute':'#b45309'};
 // [Name, Firma, Index, Kosten $, Zeit min, Erste Antwort s, Kontext]
 const D=[
-['Claude Fable 5.2 (Max)','Anthropic',65,26.54,42.0,241.67,'1M'],
-['GPT-6.3 Astra (Max)','OpenAI',64,6.13,null,null,'1M'],
-['Gemini 4 Neon (Xhigh)','Google',62,6.44,22.7,53.90,'1M'],
-['Gemini 4 Carbon (High)','Google',60,7.76,26.2,67.44,'1M'],
-['Claude Opus 5.5 (Max)','Anthropic',59,10.04,24.8,339.61,'1M'],
-['GPT-6.2 Sol (Max)','OpenAI',57,1.01,12.3,130.70,'1M'],
-['Claude Sonnet 5.5 (Max)','Anthropic',55,10.02,32.6,261.60,'1M'],
-['Gemini 4 Hydrogen (Xhigh)','Google',54,3.16,13.9,41.61,'1M'],
-['GPT-6.1 Terra (Max)','OpenAI',51,0.96,16.5,193.84,'1M'],
-['Gemini 4 Argon (High)','Google',51,7.06,33.2,42.33,'1M'],
+['Claude Fable 5.2 (Max)','Anthropic',65,26.54,41.9,292.45,'1M'],
+['GPT-6.3 Astra (Max)','OpenAI',64,6.13,12.1,129.03,'1M'],
+['Gemini 4 Neon (Xhigh)','Google',62,6.44,20.8,52.83,'1M'],
+['Gemini 4 Carbon (High)','Google',60,7.76,26.5,64.98,'1M'],
+['Claude Opus 5.5 (Max)','Anthropic',59,10.04,25.5,394.77,'1M'],
+['GPT-6.2 Sol (Max)','OpenAI',57,1.01,9.7,113.70,'1M'],
+['Claude Sonnet 5.5 (Max)','Anthropic',55,10.02,31.9,272.92,'1M'],
+['Gemini 4 Hydrogen (Xhigh)','Google',54,3.16,12.6,41.16,'1M'],
+['GPT-6.1 Terra (Max)','OpenAI',51,0.96,15.4,209.93,'1M'],
+['Gemini 4 Argon (High)','Google',51,7.06,27.7,37.45,'1M'],
 ['Muse Wonder Full (Max)','Meta',50,null,null,null,'1M'],
-['MiniMax-M4 (Max)','MiniMax',47,1.74,30.2,109.89,'1M'],
-['Kimi K3.1 Pro','Kimi',47,3.68,38.1,165.24,'1M'],
-['Muse Wonder (Max)','Meta',44,6.95,16.7,26.18,'1M'],
-['Qwen4 Max','Alibaba',43,3.27,19.5,69.45,'984k'],
-['GLM-5.4 (Max)','Z AI',42,5.08,14.5,45.58,'1M'],
-['Muse Ember 1.1 (Max)','Meta',41,0.0773,6.0,12.87,'1M'],
-['Step 5','StepFun',40,1.48,7.0,27.94,'1M'],
-['Amazon Ergo','Amazon',38,1.67,7.0,15.34,'1M'],
-['Claude Haiku 5.5 (Max)','Anthropic',37,1.87,14.7,171.87,'1M'],
-['Grok 4.7 (Xhigh)','SpaceXAI',35,12.43,18.2,44.89,'500k'],
-['Tencent Hy4','Tencent',35,1.03,13.3,78.19,'1M'],
-['Ling 3.2 Flash','InclusionAI',33,0.76,28.3,35.09,'1M'],
-['DeepSeek V4.1 Flash (Max)','DeepSeek',32,0.60,11.1,34.26,'1M'],
+['MiniMax-M4 (Max)','MiniMax',47,1.74,30.6,127.70,'1M'],
+['Kimi K3.1 Pro','Kimi',47,3.68,38.2,182.67,'1M'],
+['Muse Wonder (Max)','Meta',44,6.95,12.3,21.68,'1M'],
+['Qwen4 Max','Alibaba',43,3.27,18.9,78.06,'984k'],
+['GLM-5.4 (Max)','Z AI',42,5.08,13.1,39.07,'1M'],
+['Muse Ember 1.1 (Max)','Meta',41,0.0773,10.2,23.33,'1M'],
+['DeepSeek V4.1 Flash 1214 (Max)','DeepSeek',41,0.86,14.7,25.70,'1M'],
+['Step 5','StepFun',40,1.48,7.0,33.26,'1M'],
+['Amazon Ergo','Amazon',38,1.67,7.1,16.80,'1M'],
+['Claude Haiku 5.5 (Max)','Anthropic',37,1.87,14.8,194.72,'1M'],
+['Grok 4.7 (Xhigh)','SpaceXAI',35,12.43,17.5,46.95,'500k'],
+['Tencent Hy4','Tencent',35,1.03,13.6,58.64,'1M'],
+['Ling 3.2 Flash','InclusionAI',33,0.76,29.8,38.45,'1M'],
 ['Beam 2.0 (Pre-RL Checkpoint)','Reflection',31,null,null,null,'1M'],
-['ERNIE 5.5 Flash Preview','Baidu',31,1.14,13.6,10.62,'1M'],
-['Inkling 2 Small','Thinking Machines',31,1.18,20.6,37.15,'1M'],
-['MiMo-V2.6-Pro','Xiaomi',30,0.26,42.9,49.87,'1M'],
-['MiniMax-M3.1-Flash','MiniMax',29,0.49,19.2,50.91,'1M'],
-['Qwen3.8-Flash-Next','Alibaba',28,0.57,27.4,49.69,'256k'],
+['ERNIE 5.5 Flash Preview','Baidu',31,1.14,12.0,12.00,'1M'],
+['Inkling 2 Small','Thinking Machines',31,1.18,17.9,36.20,'1M'],
+['Nex N3-Flash-Preview (Max)','Shanghai Innovation Institute',30,null,null,null,'1M'],
+['MiMo-V2.6-Pro','Xiaomi',30,0.26,44.3,40.92,'1M'],
+['MiniMax-M3.1-Flash','MiniMax',29,0.49,16.5,67.85,'1M'],
+['Qwen3.8-Flash-Next','Alibaba',28,0.57,27.1,68.65,'256k'],
 ['JoyAI-VL-Preview','Joy Future Academy',28,null,null,null,'1M'],
-['GPT-6 Luna (Max)','OpenAI',28,0.20,8.3,46.77,'1M'],
-['GLM-5.3-Flash (Max)','Z AI',28,0.58,38.9,89.60,'1M'],
-['MiMo-V2.6-Flash','Xiaomi',27,0.13,64.9,47.12,'1M'],
-['Mistral Large 4 (High)','Mistral',26,2.06,16.3,42.65,'1M'],
-['Muse Spark Open (Xhigh)','Meta',25,1.77,5.4,8.61,'1M'],
-['Qwen4 35B A3B (Xhigh)','Alibaba',25,0.55,27.3,29.20,'984k'],
-['Solar Mini 4.5','Upstage',24,1.02,11.8,17.90,'524k'],
-['Tencent Hy4 Flash','Tencent',24,0.0562,4.8,26.36,'1M'],
-['Agnes 2.5 Pro Theta','Sapiens AI',24,0.45,36.0,9.86,'1M'],
-['Ling-3.2-air','InclusionAI',23,null,null,null,'1M'],
-['Quasar 1.2 358B (Max)','Multiverse Computing',23,0.13,18.3,37.61,'1M']
+['GPT-6 Luna (Max)','OpenAI',28,0.20,8.3,65.09,'1M'],
+['GLM-5.3-Flash (Max)','Z AI',28,0.58,35.5,106.52,'1M'],
+['MiMo-V2.6-Flash','Xiaomi',27,0.13,53.1,28.93,'1M'],
+['Mistral Large 4 (High)','Mistral',26,2.06,14.7,45.32,'1M'],
+['Muse Spark Open (Xhigh)','Meta',25,1.77,6.2,9.29,'1M'],
+['Qwen4 35B A3B (Xhigh)','Alibaba',25,0.55,30.5,51.52,'984k'],
+['Solar Mini 4.5','Upstage',24,1.02,12.7,22.44,'524k'],
+['Tencent Hy4 Flash','Tencent',24,0.0562,5.4,32.67,'1M'],
+['Agnes 2.5 Pro Theta','Sapiens AI',24,0.45,35.7,9.30,'1M'],
+['Ling-3.2-air','InclusionAI',23,null,null,null,'1M']
 ].map((r,i)=>({rank:i+1,n:r[0],f:r[1],iq:r[2],c:r[3],t:r[4],l:r[5],ctx:r[6],val:r[3]?r[2]/r[3]:null}));
 
 const $=s=>document.querySelector(s);
 /* Links: Modellseite bei Artificial Analysis (Preise aller Anbieter) und Preisseite des Herstellers */
-const SLUG={'Beam 2.0':'reflection-beam-2-0-pre-rl-checkpoint','DeepSeek V4.1 Flash':'deepseek-v4-1-flash-1017','ERNIE 5.5 Flash Preview':'ernie-5-5-flash','JoyAI-VL-Preview':'joyai-vl','LingSante-3.1-flash':'lingsante-3-1-flash-1119'};
+const SLUG={'Beam 2.0':'reflection-beam-2-0-pre-rl-checkpoint','DeepSeek V4.1 Flash 1214':'deepseek-v4-1-flash','ERNIE 5.5 Flash Preview':'ernie-5-5-flash','JoyAI-VL-Preview':'joyai-vl'};
 const PREIS={Anthropic:'https://www.anthropic.com/pricing',OpenAI:'https://openai.com/api/pricing/',Google:'https://ai.google.dev/gemini-api/docs/pricing',Alibaba:'https://www.alibabacloud.com/help/en/model-studio/model-pricing',Kimi:'https://platform.kimi.ai/docs/pricing/chat','Z AI':'https://docs.z.ai/guides/overview/pricing',Amazon:'https://aws.amazon.com/bedrock/pricing/',SpaceXAI:'https://docs.grok.com/developers/models',DeepSeek:'https://api-docs.deepseek.com/quick_start/pricing',Mistral:'https://mistral.ai/pricing#api-pricing'};
 const ABO={Anthropic:'https://claude.com/de-de/pricing',OpenAI:'https://chatgpt.com/de-DE/pricing/',Google:'https://gemini.google/de/subscriptions/',SpaceXAI:'https://grok.com/plans',Mistral:'https://mistral.ai/de/pricing'};
 const APP={Meta:'https://www.meta.ai/',DeepSeek:'https://chat.deepseek.com/',Alibaba:'https://chat.qwen.ai/',Kimi:'https://www.kimi.com/','Z AI':'https://chat.z.ai/'};
@@ -279,7 +279,7 @@ $('#bento').innerHTML=
   tile('Bestes Preis-Leistung (ab 50)',usd(bestVal.c),`Index ${bestVal.iq} · ${esc(bestVal.f)}`,bestVal.n,bestVal.f)+
   tile('Schnellstes (ab 40)',de(fast.t,1)+' min',`Index ${fast.iq} · ${esc(fast.f)}`,fast.n,fast.f)+
   tile('Günstigstes (ab 30)',usd(cheap.c),`Index ${cheap.iq} · ${esc(cheap.f)}`,cheap.n,cheap.f)+
-  tile('Getestete Modelle','791',`davon 42 hier gezeigt`,'Artificial Analysis','Google');
+  tile('Getestete Modelle','800',`davon 42 hier gezeigt`,'Artificial Analysis','Google');
 
 /* Firmen-Filter */
 const firms=[...new Set(D.map(d=>d.f))];
@@ -354,7 +354,7 @@ const cols=['Finanzen','Strategie','Recht','Medizin','Technik','Wirtschaft'];
 const FB=[
 ['Claude Fable 5.2 (Max)','Anthropic',65,67,63,65,73,67],
 ['Gemini 4 Neon (Xhigh)','Google',65,64,64,60,67,62],
-['GPT-6.2 Astra (Max)','OpenAI',61,63,59,57,67,61],
+['GPT-6.3 Astra (Max)','OpenAI',61,63,58,58,68,62],
 ['Gemini 4 Carbon (High)','Google',63,61,62,57,65,60],
 ['Claude Opus 5.5 (Max)','Anthropic',59,61,58,58,65,60],
 ['GPT-6.2 Sol (Max)','OpenAI',57,59,55,53,61,57],
@@ -365,15 +365,15 @@ const FB=[
 ['Qwen4 Max','Alibaba',54,57,50,48,50,51],
 ['MiniMax-M4 (Max)','MiniMax',53,55,46,47,51,50],
 ['Muse Wonder (Max)','Meta',51,54,47,49,50,50],
-['Step 5','StepFun',52,53,47,47,48,48],
-['GPT-6.1 Terra (Max)','OpenAI',49,50,46,45,55,48]];
+['GPT-6.1 Terra (Max)','OpenAI',49,50,46,45,55,48],
+['Grok 4.7 (Xhigh)','SpaceXAI',52,55,47,47,42,46]];
 const mx=cols.map((_,j)=>Math.max(...FB.map(r=>r[j+2])));
 const heat=v=>{const p=Math.max(0,Math.min(1,(v-42)/(73-42)));return `background:hsl(${Math.round(10+p*140)} 70% 45% / .28)`};
 $('#ft').innerHTML=`<thead><tr><th>Modell</th>${cols.map(c=>`<th>${c}</th>`).join('')}</tr></thead><tbody>`+
   FB.map(r=>`<tr><td><span class="dot" style="background:${F[r[1]]};display:inline-block;margin-right:8px"></span>${esc(r[0])}</td>${r.slice(2).map((v,j)=>`<td><span class="hc" style="${heat(v)}">${v}${v===mx[j]?'★':''}</span></td>`).join('')}</tr>`).join('')+'</tbody>';
 
 /* Neu */
-const N=[['MAI Code 2.1 (Max)','Microsoft · 10.12.'],['Qwen4 35B A3B','Alibaba · 3 Denkstufen · 10.12.'],['MiniMax-M4','MiniMax · 4 Denkstufen · 09.12.'],['Nanbeige4.3-3B','Nanbeige · 09.12.'],['Solar Mini 4.5','Upstage · 08.12.'],['Muse Ember 1.1 (Max)','Meta · 08.12.'],['GLM-5.4','Z AI · 2 Denkstufen · 07.12.'],['Ling 3.2 Flash','InclusionAI · 05.12.'],['MiniMax-M4 (Max)','MiniMax · 04.12.']];
+const N=[['DeepSeek V4.1 Flash 1214 (Max)','DeepSeek · 15.12.'],['Nex N3-Flash-Preview (Max)','Shanghai Innovation Institute · 11.12.'],['Beam 2.0 (Pre-RL Checkpoint)','Reflection · 11.12.'],['GPT-6.3 Astra','OpenAI · 6 Denkstufen · 11.12.'],['MAI Code 2.1 (Max)','Microsoft · 10.12.'],['Qwen4 35B A3B','Alibaba · 3 Denkstufen · 10.12.'],['MiniMax-M4','MiniMax · 4 Denkstufen · 09.12.'],['Nanbeige4.3-3B','Nanbeige · 09.12.'],['Solar Mini 4.5','Upstage · 08.12.'],['Muse Ember 1.1 (Max)','Meta · 08.12.'],['GLM-5.4','Z AI · 2 Denkstufen · 07.12.'],['Ling 3.2 Flash','InclusionAI · 05.12.']];
 $('#news').innerHTML=N.map(n=>`<div>${esc(n[0])}<small>${esc(n[1])}</small></div>`).join('');
 
 render();applyTheme(ts.value);
